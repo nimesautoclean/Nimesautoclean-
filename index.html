@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nîmes Auto Clean — Nettoyage automobile intérieur & extérieur à Nîmes</title>
+<meta name="description" content="Nettoyage automobile intérieur et extérieur à Nîmes et alentours. Formule complète 65 €. Déplacement à domicile possible.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Nîmes Auto Clean — Votre voiture, notre savoir-faire.">
+<meta property="og:description" content="Nettoyage intérieur & extérieur à Nîmes. Formule complète 65 €. À domicile sur demande.">
+<meta property="og:image" content="https://images.pexels.com/photos/6872609/pexels-photo-6872609.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#050505;
+  --noir-2:#0d0d0f;
+  --noir-3:#141417;
+  --rouge:#E10600;
+  --rouge-sombre:#8f0300;
+  --blanc:#ffffff;
+  --gris:#9a9aa2;
+  --ligne:rgba(255,255,255,.10);
+  --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;background:var(--noir)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  color:var(--blanc);line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;border:0}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--rouge);outline-offset:3px}
+
+.wrap{width:min(1180px,100% - 36px);margin-inline:auto}
+section{position:relative}
+.sec{padding:84px 0}
+@media(max-width:640px){.sec{padding:60px 0}}
+
+/* ---------- typo ---------- */
+.display{font-family:'Anton',Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:.95;text-transform:uppercase}
+.eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--rouge)}
+h2.title{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1;letter-spacing:.01em;
+  font-size:clamp(30px,7vw,58px);margin:10px 0 14px}
+.lead{color:var(--gris);font-size:clamp(15px,3.6vw,17px);max-width:56ch;margin:0}
+.rouge{color:var(--rouge)}
+
+/* ---------- boutons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  font-size:15px;padding:15px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;
+  transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease;text-align:center}
+.btn:active{transform:scale(.97)}
+.btn-rouge{background:var(--rouge);color:#fff;box-shadow:0 10px 30px rgba(225,6,0,.28)}
+.btn-rouge:hover{background:#ff1a12}
+.btn-ligne{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.04)}
+.btn-ligne:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+.btn-wa{background:#1faf54;color:#fff}
+.btn-wa:hover{background:#25c962}
+
+/* ---------- nav ---------- */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:80;transition:background .35s ease,backdrop-filter .35s ease,border-color .35s ease;
+  border-bottom:1px solid transparent}
+header.nav.solid{background:rgba(5,5,5,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--ligne)}
+.navbar{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Anton',sans-serif;text-transform:uppercase;font-size:17px;letter-spacing:.03em}
+.logo .dot{width:9px;height:9px;border-radius:50%;background:var(--rouge);box-shadow:0 0 14px var(--rouge);flex:none}
+.navlinks{display:flex;gap:26px;align-items:center;font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:14px}
+.navlinks a{color:rgba(255,255,255,.75);transition:color .2s}
+.navlinks a:hover{color:#fff}
+.nav-cta{display:inline-flex}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--ligne);background:rgba(255,255,255,.05);border-radius:12px;
+  align-items:center;justify-content:center;cursor:pointer;flex:none}
+.burger span{display:block;width:18px;height:2px;background:#fff;position:relative}
+.burger span::before,.burger span::after{content:'';position:absolute;left:0;width:18px;height:2px;background:#fff;transition:.3s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger.open span{background:transparent}
+.burger.open span::before{top:0;transform:rotate(45deg)}
+.burger.open span::after{top:0;transform:rotate(-45deg)}
+@media(max-width:900px){
+  .navlinks,.nav-cta{display:none}
+  .burger{display:flex}
+}
+.menu{position:fixed;inset:0;z-index:79;background:rgba(5,5,5,.97);backdrop-filter:blur(10px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  opacity:0;pointer-events:none;transition:opacity .3s ease}
+.menu.open{opacity:1;pointer-events:auto}
+.menu a{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(26px,8vw,40px);padding:8px 0;color:#fff}
+.menu a:active{color:var(--rouge)}
+.menu .btn{margin-top:18px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+@supports (min-height:100svh){.hero{min-height:100svh}}
+.hero-media{position:absolute;inset:0;z-index:-2}
+.hero-media .shot{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;
+  animation:heroFade 21s infinite,kenburns 21s infinite;will-change:transform,opacity}
+.hero-media .shot:nth-child(1){animation-delay:0s}
+.hero-media .shot:nth-child(2){animation-delay:7s}
+.hero-media .shot:nth-child(3){animation-delay:14s}
+@keyframes heroFade{0%{opacity:0}5%{opacity:1}33%{opacity:1}40%{opacity:0}100%{opacity:0}}
+@keyframes kenburns{0%{transform:scale(1.06) translate3d(0,0,0)}40%{transform:scale(1.16) translate3d(-1.5%,-1.5%,0)}100%{transform:scale(1.16) translate3d(-1.5%,-1.5%,0)}}
+.hero-veil{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 35%,rgba(0,0,0,.80) 78%,#050505 100%)}
+.hero-glow{position:absolute;left:50%;bottom:-30%;width:min(900px,120%);aspect-ratio:1;transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(225,6,0,.30),transparent 62%);filter:blur(30px);z-index:-1;pointer-events:none}
+.hero-inner{padding:120px 0 108px;width:100%}
+.hero h1{margin:0;font-size:clamp(44px,12.5vw,124px)}
+.hero .sub{font-family:'Barlow Condensed',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.18em;
+  font-size:clamp(13px,3.4vw,17px);color:#fff;margin:18px 0 0;max-width:34ch}
+.hero .sub b{color:var(--rouge)}
+.hero .baseline{color:rgba(255,255,255,.72);margin:14px 0 0;font-size:clamp(14px,3.6vw,17px);max-width:44ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-cta .btn{flex:1 1 auto;min-width:210px}
+@media(max-width:420px){.hero-cta .btn{min-width:100%}}
+.scroll-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:2;
+  font-family:'Barlow Condensed',sans-serif;letter-spacing:.24em;font-size:11px;color:rgba(255,255,255,.45);text-transform:uppercase}
+@media(max-width:900px){.scroll-hint{display:none}}
+
+/* ---------- bandeau prix ---------- */
+.deal{background:var(--rouge);color:#fff;overflow:hidden;position:relative}
+.deal-in{display:flex;flex-wrap:wrap;align-items:center;gap:26px;padding:34px 0}
+.deal .price{font-family:'Anton',sans-serif;font-size:clamp(56px,15vw,104px);line-height:.85;letter-spacing:-.01em}
+.deal .price small{font-size:.38em;vertical-align:super;margin-left:4px}
+.deal .price-txt{flex:1 1 320px}
+.deal h3{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(22px,5.4vw,34px);margin:0 0 6px;line-height:1}
+.deal p{margin:0;color:rgba(255,255,255,.92);font-size:15px}
+.deal .note{margin-top:12px;display:inline-block;background:rgba(0,0,0,.28);border-radius:999px;padding:8px 16px;font-size:13.5px}
+
+/* ---------- cartes prestations ---------- */
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+.card{position:relative;border-radius:var(--r);overflow:hidden;background:var(--noir-2);border:1px solid var(--ligne);
+  transition:transform .4s ease,border-color .4s ease}
+.card:hover{transform:translateY(-6px);border-color:rgba(225,6,0,.55)}
+.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .8s ease}
+.card:hover .ph img{transform:scale(1.09)}
+.card .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,5,5,.85))}
+.card .bd{padding:20px 20px 24px}
+.card h3{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:20px;margin:0 0 8px;letter-spacing:.02em}
+.card p{margin:0;color:var(--gris);font-size:14.5px}
+.card .tag{position:absolute;top:14px;left:14px;z-index:2;background:var(--rouge);color:#fff;font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;letter-spacing:.1em;font-size:13px;padding:6px 12px;border-radius:999px}
+
+/* ---------- avant / après ---------- */
+.ba{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;background:#000;user-select:none;
+  border:1px solid var(--ligne)}
+@media(max-width:640px){.ba{aspect-ratio:4/5}}
+.ba .layer{position:absolute;inset:0}
+.ba .layer img{width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .lbl{position:absolute;bottom:16px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.18em;
+  font-size:12px;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:3}
+.ba .lbl.l{left:16px}
+.ba .lbl.r{right:16px;background:var(--rouge)}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#fff;z-index:4;
+  transform:translateX(-1.5px);cursor:ew-resize;touch-action:none;box-shadow:0 0 18px rgba(0,0,0,.6)}
+.ba .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;
+  background:var(--rouge);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(0,0,0,.55);
+  font-size:16px;color:#fff;letter-spacing:-2px}
+.ba-hint{text-align:center;color:var(--gris);font-size:13px;margin-top:12px}
+
+/* ---------- domicile ---------- */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:24px}}
+.photo-box{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:5/4;border:1px solid var(--ligne)}
+.photo-box img{width:100%;height:100%;object-fit:cover;animation:slowzoom 24s ease-in-out infinite alternate}
+@keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+
+/* ---------- étapes ---------- */
+.steps{counter-reset:s;display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+.step{border:1px solid var(--ligne);border-radius:var(--r);padding:26px 22px;background:var(--noir-2);position:relative;overflow:hidden}
+.step .n{font-family:'Anton',sans-serif;font-size:52px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(225,6,0,.75)}
+.step h3{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:19px;margin:12px 0 8px}
+.step p{margin:0;color:var(--gris);font-size:14.5px}
+
+/* ---------- atouts ---------- */
+.atouts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ligne);border:1px solid var(--ligne);border-radius:var(--r);overflow:hidden}
+@media(max-width:860px){.atouts{grid-template-columns:repeat(2,1fr)}}
+.atout{background:var(--noir);padding:24px 20px}
+.atout h4{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:15px;margin:0 0 6px;color:var(--rouge)}
+.atout p{margin:0;color:var(--gris);font-size:14px}
+
+/* ---------- tarifs ---------- */
+.tarifs{border:1px solid var(--ligne);border-radius:var(--r);overflow:hidden;background:var(--noir-2)}
+.ligne{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;border-bottom:1px solid var(--ligne)}
+.ligne:last-child{border-bottom:0}
+.ligne .nom{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(15px,4vw,19px)}
+.ligne .det{display:block;font-family:'Inter',sans-serif;font-weight:400;letter-spacing:0;text-transform:none;color:var(--gris);font-size:13.5px;margin-top:3px}
+.ligne .val{font-family:'Anton',sans-serif;font-size:clamp(22px,6vw,30px);white-space:nowrap}
+.ligne.fort{background:linear-gradient(90deg,rgba(225,6,0,.16),transparent)}
+.ligne.fort .val{color:var(--rouge)}
+
+/* ---------- fidélité ---------- */
+.fid{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid rgba(225,6,0,.35);
+  background:linear-gradient(135deg,#160606,#0a0a0c 60%);padding:38px 26px}
+.fid::before{content:'';position:absolute;top:-40%;right:-10%;width:60%;aspect-ratio:1;
+  background:radial-gradient(circle,rgba(225,6,0,.28),transparent 65%);filter:blur(20px)}
+.tampons{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0 20px;position:relative}
+.tampon{width:62px;height:62px;border-radius:50%;border:2px dashed rgba(255,255,255,.28);display:flex;align-items:center;
+  justify-content:center;font-family:'Anton',sans-serif;font-size:18px;color:rgba(255,255,255,.35);
+  transition:transform .45s cubic-bezier(.2,.9,.3,1.4),background .45s,border-color .45s,color .45s}
+.tampon.on{background:var(--rouge);border:2px solid var(--rouge);color:#fff;transform:rotate(-8deg) scale(1.04);
+  box-shadow:0 8px 24px rgba(225,6,0,.35)}
+.tampon.last{border-style:solid;border-color:var(--rouge);color:var(--rouge);font-size:15px}
+@media(max-width:420px){.tampon{width:52px;height:52px;font-size:16px}}
+
+/* ---------- galerie ---------- */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gal figure{margin:0;border-radius:12px;overflow:hidden;aspect-ratio:1;border:1px solid var(--ligne)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease,filter .5s ease;filter:saturate(.85)}
+.gal figure:hover img{transform:scale(1.1);filter:saturate(1.1)}
+.gal figure:nth-child(1),.gal figure:nth-child(6){grid-column:span 2;grid-row:span 2;aspect-ratio:1}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,1fr)}.gal figure:nth-child(6){grid-column:span 1;grid-row:span 1}}
+
+/* ---------- formulaire ---------- */
+.form-wrap{border:1px solid var(--ligne);border-radius:var(--r);background:var(--noir-2);padding:28px}
+@media(max-width:640px){.form-wrap{padding:20px}}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:640px){.frow{grid-template-columns:1fr}}
+label{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  font-size:12px;color:var(--gris);margin-bottom:7px}
+input,select,textarea{width:100%;background:#000;border:1px solid var(--ligne);border-radius:10px;padding:13px 14px;
+  font-size:16px;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--rouge);outline:none}
+textarea{resize:vertical;min-height:92px}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#888 50%),linear-gradient(135deg,#888 50%,transparent 50%);
+  background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.form-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.form-actions .btn{flex:1 1 220px}
+.form-note{color:var(--gris);font-size:13px;margin:14px 0 0}
+
+/* ---------- contact / zone ---------- */
+.zone{position:relative;border-radius:var(--r);border:1px solid var(--ligne);padding:34px 26px;overflow:hidden;background:var(--noir-2)}
+.radar{position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:340px;height:340px;pointer-events:none;opacity:.5}
+.radar span{position:absolute;inset:0;margin:auto;border:1px solid rgba(225,6,0,.5);border-radius:50%;animation:pulse 4s ease-out infinite}
+.radar span:nth-child(2){animation-delay:1.3s}
+.radar span:nth-child(3){animation-delay:2.6s}
+@keyframes pulse{0%{width:40px;height:40px;opacity:.9}100%{width:340px;height:340px;opacity:0}}
+@media(max-width:760px){.radar{display:none}}
+.infos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+@media(max-width:760px){.infos{grid-template-columns:1fr}}
+.info{border:1px solid var(--ligne);border-radius:12px;padding:18px;background:var(--noir)}
+.info span{display:block;font-family:'Barlow Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase;font-size:11.5px;color:var(--rouge);margin-bottom:6px}
+.info a,.info p{margin:0;font-size:15.5px;color:#fff}
+.info a:hover{color:var(--rouge)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--ligne);background:#000;padding:54px 0 130px}
+@media(min-width:901px){footer{padding-bottom:54px}}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+@media(max-width:760px){.foot{grid-template-columns:1fr}}
+.foot h4{font-family:'Barlow Condensed',sans-serif;letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--gris);margin:0 0 12px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.foot a{color:rgba(255,255,255,.8);font-size:15px}
+.foot a:hover{color:var(--rouge)}
+.socials{display:flex;gap:10px;margin-top:16px}
+.socials a{width:44px;height:44px;border:1px solid var(--ligne);border-radius:12px;display:flex;align-items:center;justify-content:center;transition:.25s}
+.socials a:hover{background:var(--rouge);border-color:var(--rouge)}
+.socials svg{width:19px;height:19px;fill:#fff}
+.copy{margin-top:34px;padding-top:20px;border-top:1px solid var(--ligne);color:#5c5c64;font-size:13px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+
+/* ---------- barre mobile ---------- */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(5,5,5,.94);backdrop-filter:blur(14px);border-top:1px solid var(--ligne)}
+.dock .btn{flex:1;padding:13px 10px;font-size:14px}
+@media(max-width:900px){.dock{display:flex}}
+
+/* ---------- reveal ---------- */
+.rev{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+.rev.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .rev{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap navbar">
+    <a href="#top" class="logo"><span class="dot"></span>Nîmes Auto Clean</a>
+    <nav class="navlinks">
+      <a href="#prestations">Prestations</a>
+      <a href="#resultat">Avant / Après</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#domicile">À domicile</a>
+      <a href="#rdv">Contact</a>
+    </nav>
+    <a href="#rdv" class="btn btn-rouge nav-cta">Réserver</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu">
+  <a href="#prestations">Prestations</a>
+  <a href="#resultat">Avant / Après</a>
+  <a href="#tarifs">Tarifs</a>
+  <a href="#domicile">À domicile</a>
+  <a href="#fidelite">Fidélité</a>
+  <a href="#rdv">Contact</a>
+  <a href="tel:+33768550965" class="btn btn-rouge">Appeler maintenant</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-media" aria-hidden="true">
+    <div class="shot" style="background-image:url('https://images.pexels.com/photos/6872609/pexels-photo-6872609.jpeg?auto=compress&cs=tinysrgb&w=1800')"></div>
+    <div class="shot" style="background-image:url('https://images.pexels.com/photos/6872162/pexels-photo-6872162.jpeg?auto=compress&cs=tinysrgb&w=1800')"></div>
+    <div class="shot" style="background-image:url('https://images.pexels.com/photos/12397895/pexels-photo-12397895.jpeg?auto=compress&cs=tinysrgb&w=1800')"></div>
+  </div>
+  <div class="hero-veil" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Nîmes &amp; alentours</p>
+    <h1 class="display">Votre voiture,<br><span class="rouge">notre savoir-faire.</span></h1>
+    <p class="sub">Nettoyage intérieur &amp; extérieur — <b>formule complète 65 €</b></p>
+    <p class="baseline">Vous déposez la voiture, ou on vient chez vous. Vous la récupérez comme au premier jour.</p>
+    <div class="hero-cta">
+      <a href="#rdv" class="btn btn-rouge">Réserver mon nettoyage</a>
+      <a href="#tarifs" class="btn btn-ligne">Voir nos tarifs</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Faites défiler</div>
+</section>
+
+<!-- ============ OFFRE PRINCIPALE ============ -->
+<section class="deal">
+  <div class="wrap deal-in">
+    <div class="price display">65<small>€</small></div>
+    <div class="price-txt">
+      <h3>Nettoyage complet — intérieur + extérieur</h3>
+      <p>Aspiration des sièges, tapis et coffre. Plastiques, vitres et tableau de bord. Carrosserie lavée et séchée, jantes comprises.</p>
+      <span class="note">Déplacement à domicile : <b>+10 à +20 €</b> selon la distance — le nettoyage reste à 65 €.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRESTATIONS ============ -->
+<section class="sec" id="prestations">
+  <div class="wrap">
+    <div class="rev">
+      <p class="eyebrow">Nos prestations</p>
+      <h2 class="title">Ce qu'on nettoie,<br>on le nettoie à fond.</h2>
+      <p class="lead">Trois formules, aucun supplément caché. Vous choisissez, on s'occupe du reste.</p>
+    </div>
+
+    <div class="grid g3" style="margin-top:34px">
+      <article class="card rev">
+        <div class="ph"><img loading="lazy" src="https://images.pexels.com/photos/29504462/pexels-photo-29504462.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Nettoyage de l'intérieur d'un véhicule"></div>
+        <div class="bd">
+          <h3>Intérieur seul <span class="rouge">— 32,50 €</span></h3>
+          <p>Aspiration complète, sièges, tapis, coffre, plastiques, vitres et tableau de bord remis au propre.</p>
+        </div>
+      </article>
+
+      <article class="card rev">
+        <div class="ph"><img loading="lazy" src="https://images.pexels.com/photos/4870699/pexels-photo-4870699.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Lavage de la carrosserie d'une voiture"></div>
+        <div class="bd">
+          <h3>Extérieur seul <span class="rouge">— 32,50 €</span></h3>
+          <p>Carrosserie lavée, rincée et séchée sans trace. Jantes, pare-chocs et vitres extérieures compris.</p>
+        </div>
+      </article>
+
+      <article class="card rev">
+        <span class="tag">Le plus demandé</span>
+        <div class="ph"><img loading="lazy" src="https://images.pexels.com/photos/6873008/pexels-photo-6873008.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Voiture nettoyée intérieur et extérieur"></div>
+        <div class="bd">
+          <h3>Intérieur + extérieur <span class="rouge">— 65 €</span></h3>
+          <p>La formule complète : la voiture repart propre dedans comme dehors. C'est celle que 9 clients sur 10 choisissent.</p>
+        </div>
+      </article>
+    </div>
+    <p class="lead" style="margin-top:18px;font-size:14px">Frais de déplacement applicables uniquement si nous nous déplaçons chez vous.</p>
+  </div>
+</section>
+
+<!-- ============ AVANT / APRÈS ============ -->
+<section class="sec" id="resultat" style="background:var(--noir-2);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)">
+  <div class="wrap">
+    <div class="rev" style="margin-bottom:28px">
+      <p class="eyebrow">Le résultat</p>
+      <h2 class="title">La différence se voit.</h2>
+      <p class="lead">Glissez le curseur. Pas de retouche, pas de promesse : juste une voiture avant, et la même après.</p>
+    </div>
+
+    <div class="ba rev" id="ba">
+      <div class="layer"><img src="https://images.pexels.com/photos/30564616/pexels-photo-30564616.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Voiture avant le nettoyage"></div>
+      <div class="layer after" id="baAfter"><img src="https://images.pexels.com/photos/20381587/pexels-photo-20381587.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Voiture après le nettoyage"></div>
+      <span class="lbl l">Avant</span>
+      <span class="lbl r">Après</span>
+      <div class="handle" id="baHandle"><div class="knob">‹ ›</div></div>
+    </div>
+    <p class="ba-hint">Glissez le bouton rouge de gauche à droite.</p>
+  </div>
+</section>
+
+<!-- ============ À DOMICILE ============ -->
+<section class="sec" id="domicile">
+  <div class="wrap split">
+    <div class="rev">
+      <p class="eyebrow">Service à domicile</p>
+      <h2 class="title">Nous venons à vous.</h2>
+      <p class="lead">Pas besoin de bouger. Nous intervenons devant chez vous, à Nîmes et dans les alentours, pendant que vous faites autre chose.</p>
+      <p style="margin:18px 0 0;font-family:'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:16px">
+        Supplément déplacement : <span class="rouge">+10 à +20 €</span> selon la distance
+      </p>
+      <div class="hero-cta" style="margin-top:22px">
+        <a href="#rdv" class="btn btn-rouge">Demander un devis</a>
+        <a href="https://wa.me/33768550965?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20un%20nettoyage%20%C3%A0%20domicile." target="_blank" rel="noopener" class="btn btn-ligne">Écrire sur WhatsApp</a>
+      </div>
+    </div>
+    <div class="photo-box rev">
+      <img loading="lazy" src="https://images.pexels.com/photos/17623850/pexels-photo-17623850.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Nettoyage d'une voiture à domicile">
+    </div>
+  </div>
+</section>
+
+<!-- ============ ÉTAPES ============ -->
+<section class="sec" style="background:var(--noir-2);border-top:1px solid var(--ligne)">
+  <div class="wrap">
+    <div class="rev" style="margin-bottom:30px">
+      <p class="eyebrow">Comment ça marche</p>
+      <h2 class="title">Trois étapes,<br>zéro prise de tête.</h2>
+    </div>
+    <div class="steps">
+      <div class="step rev"><div class="n">01</div><h3>Réservez</h3><p>Un appel, un message WhatsApp ou le formulaire en bas de page. Vous choisissez la formule et le créneau.</p></div>
+      <div class="step rev"><div class="n">02</div><h3>On nettoie</h3><p>Sur place ou chez vous. Intérieur, extérieur ou les deux, avec des produits professionnels.</p></div>
+      <div class="step rev"><div class="n">03</div><h3>Profitez</h3><p>Vous récupérez une voiture propre, fraîche et prête à rouler. Et une case de plus sur votre carte de fidélité.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ATOUTS ============ -->
+<section class="sec" style="padding-top:0;background:var(--noir-2)">
+  <div class="wrap">
+    <div class="atouts rev">
+      <div class="atout"><h4>Travail soigné</h4><p>Chaque véhicule est nettoyé avec attention, sans bâcler les détails.</p></div>
+      <div class="atout"><h4>Service local</h4><p>Basé à Nîmes, intervention dans la ville et ses alentours.</p></div>
+      <div class="atout"><h4>À domicile</h4><p>Nous pouvons venir directement chez vous sur demande.</p></div>
+      <div class="atout"><h4>Tarifs simples</h4><p>Une formule complète à 65 €, affichée noir sur blanc.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TARIFS ============ -->
+<section class="sec" id="tarifs">
+  <div class="wrap">
+    <div class="rev" style="margin-bottom:26px">
+      <p class="eyebrow">Nos tarifs</p>
+      <h2 class="title">Des prix clairs,<br>affichés sans détour.</h2>
+      <p class="lead">Le prix que vous lisez ici est le prix que vous payez.</p>
+    </div>
+
+    <div class="tarifs rev">
+      <div class="ligne fort">
+        <div class="nom">Intérieur + extérieur<span class="det">La formule complète — la plus demandée</span></div>
+        <div class="val">65 €</div>
+      </div>
+      <div class="ligne">
+        <div class="nom">Intérieur seul<span class="det">Sièges, tapis, coffre, plastiques et vitres</span></div>
+        <div class="val">32,50 €</div>
+      </div>
+      <div class="ligne">
+        <div class="nom">Extérieur seul<span class="det">Carrosserie, jantes et vitres extérieures</span></div>
+        <div class="val">32,50 €</div>
+      </div>
+      <div class="ligne">
+        <div class="nom">Déplacement à domicile<span class="det">Selon la distance depuis Nîmes</span></div>
+        <div class="val">+10 à 20 €</div>
+      </div>
+    </div>
+
+    <div class="hero-cta rev" style="margin-top:24px">
+      <a href="#rdv" class="btn btn-rouge">Réserver</a>
+      <a href="tel:+33768550965" class="btn btn-ligne">07 68 55 09 65</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FIDÉLITÉ ============ -->
+<section class="sec" id="fidelite" style="padding-top:0">
+  <div class="wrap">
+    <div class="fid rev">
+      <p class="eyebrow">Carte de fidélité</p>
+      <h2 class="title" style="margin-bottom:8px">Fidélisez-vous,<br>économisez.</h2>
+      <p class="lead">Une case tamponnée à chaque nettoyage. À la cinquième, vous payez moitié prix.</p>
+      <div class="tampons" id="tampons">
+        <div class="tampon" data-i="1">1</div>
+        <div class="tampon" data-i="2">2</div>
+        <div class="tampon" data-i="3">3</div>
+        <div class="tampon" data-i="4">4</div>
+        <div class="tampon last" data-i="5">-50%</div>
+      </div>
+      <p style="margin:0;font-family:'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:17px">
+        5 nettoyages = <span class="rouge">50 % de réduction</span> sur le prochain
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIE ============ -->
+<section class="sec" style="background:var(--noir-2);border-top:1px solid var(--ligne)">
+  <div class="wrap">
+    <div class="rev" style="margin-bottom:26px">
+      <p class="eyebrow">Nos réalisations</p>
+      <h2 class="title">Le travail parle<br>mieux que les mots.</h2>
+    </div>
+    <div class="gal rev">
+      <figure><img loading="lazy" src="https://images.pexels.com/photos/32667420/pexels-photo-32667420.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Jante nettoyée"></figure>
+      <figure><img loading="lazy" src="https://images.pexels.com/photos/18517124/pexels-photo-18517124.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Siège en cuir nettoyé"></figure>
+      <figure><img loading="lazy" src="https://images.pexels.com/photos/15223424/pexels-photo-15223424.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Intérieur de voiture propre"></figure>
+      <figure><img loading="lazy" src="https://images.pexels.com/photos/6872176/pexels-photo-6872176.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Lavage de la carrosserie"></figure>
+      <figure><img loading="lazy" src="https://images.pexels.com/photos/12191123/pexels-photo-12191123.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Tableau de bord nettoyé"></figure>
+      <figure><img loading="lazy" src="https://images.pexels.com/photos/37809565/pexels-photo-37809565.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Finition de la carrosserie"></figure>
+      <figure><img loading="lazy" src="https://images.pexels.com/photos/20042048/pexels-photo-20042048.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Produits de nettoyage automobile"></figure>
+      <figure><img loading="lazy" src="https://images.pexels.com/photos/4870702/pexels-photo-4870702.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Nettoyage d'un phare"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RENDEZ-VOUS ============ -->
+<section class="sec" id="rdv">
+  <div class="wrap">
+    <div class="rev" style="margin-bottom:26px">
+      <p class="eyebrow">Réservation</p>
+      <h2 class="title">Prenez rendez-vous.</h2>
+      <p class="lead">Remplissez ce qui vous concerne, on vous répond avec un créneau. Vous pouvez aussi appeler directement.</p>
+    </div>
+
+    <div class="form-wrap rev">
+      <div class="frow">
+        <div><label for="f-nom">Nom</label><input id="f-nom" type="text" placeholder="Votre nom"></div>
+        <div><label for="f-tel">Téléphone</label><input id="f-tel" type="tel" inputmode="tel" placeholder="06 00 00 00 00"></div>
+      </div>
+      <div class="frow">
+        <div><label for="f-veh">Type de véhicule</label><input id="f-veh" type="text" placeholder="Citadine, break, 4x4, utilitaire..."></div>
+        <div><label for="f-presta">Prestation souhaitée</label>
+          <select id="f-presta">
+            <option>Intérieur + extérieur — 65 €</option>
+            <option>Intérieur seul — 32,50 €</option>
+            <option>Extérieur seul — 32,50 €</option>
+            <option>Je ne sais pas encore</option>
+          </select>
+        </div>
+      </div>
+      <div class="frow">
+        <div><label for="f-lieu">Lieu</label>
+          <select id="f-lieu">
+            <option>Sur place (462 rue du Sphinx, Nîmes)</option>
+            <option>À domicile (déplacement +10 à 20 €)</option>
+          </select>
+        </div>
+        <div><label for="f-date">Date souhaitée</label><input id="f-date" type="date"></div>
+      </div>
+      <div style="margin-bottom:14px"><label for="f-adr">Adresse (si déplacement)</label><input id="f-adr" type="text" placeholder="Adresse complète"></div>
+      <div style="margin-bottom:16px"><label for="f-msg">Message</label><textarea id="f-msg" placeholder="Précisions sur l'état du véhicule, horaires, etc."></textarea></div>
+
+      <div class="form-actions">
+        <button class="btn btn-wa" id="sendWa" type="button">Envoyer sur WhatsApp</button>
+        <a class="btn btn-rouge" href="tel:+33768550965">Appeler le 07 68 55 09 65</a>
+      </div>
+      <p class="form-note">Le bouton prépare le message dans WhatsApp avec vos informations. Il n'est envoyé qu'après votre validation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ZONE ============ -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="zone rev">
+      <div class="radar" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="eyebrow">Zone d'intervention</p>
+      <h2 class="title" style="margin-bottom:10px">Nîmes<br>et alentours.</h2>
+      <p class="lead">Déplacement possible autour de Nîmes, avec un supplément selon la distance. En cas de doute sur votre commune, demandez-nous.</p>
+
+      <div class="infos">
+        <div class="info"><span>Atelier</span><a href="https://www.google.com/maps/dir/?api=1&destination=462+rue+du+Sphinx+30900+N%C3%AEmes" target="_blank" rel="noopener">462 rue du Sphinx, 30900 Nîmes — itinéraire</a></div>
+        <div class="info"><span>Téléphone</span><a href="tel:+33768550965">07 68 55 09 65</a></div>
+        <div class="info"><span>Email</span><a href="mailto:pauldecanta@gmail.com">pauldecanta@gmail.com</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo" style="font-size:20px"><span class="dot"></span>Nîmes Auto Clean</div>
+        <p style="color:var(--gris);margin:14px 0 0;max-width:34ch">Nettoyage automobile intérieur &amp; extérieur, à Nîmes et alentours. Formule complète 65 €.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/nimesautoclean/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23a3.7 3.7 0 0 1-.9 1.38c-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16m0 5.19a4.65 4.65 0 1 0 0 9.3 4.65 4.65 0 0 0 0-9.3m0 7.67a3.02 3.02 0 1 1 0-6.04 3.02 3.02 0 0 1 0 6.04m5.92-7.85a1.09 1.09 0 1 1-2.17 0 1.09 1.09 0 0 1 2.17 0"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@nimesautoclean" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-1.86-2.48V9.77a5.72 5.72 0 1 0 4.95 5.66V9.01a7.35 7.35 0 0 0 4.29 1.37V7.29a4.29 4.29 0 0 1-3.23-1.47"/></svg>
+          </a>
+          <a href="https://wa.me/33768550965" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.8 9.8 0 0 0 4.68 1.2c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2m5.72 13.9c-.24.68-1.4 1.3-1.94 1.34-.5.06-1.12.08-1.8-.12-.42-.12-.96-.3-1.64-.6-2.9-1.26-4.78-4.16-4.92-4.36-.14-.2-1.18-1.56-1.18-2.98s.74-2.12 1-2.4c.26-.28.56-.36.76-.36l.54.02c.18 0 .42-.06.66.5.24.58.82 2 .9 2.14.06.14.1.3.02.5-.1.2-.14.32-.28.48l-.42.5c-.14.14-.28.3-.12.58.16.28.72 1.18 1.54 1.92 1.06.94 1.94 1.24 2.22 1.38.28.14.44.12.6-.08.16-.2.7-.82.88-1.1.18-.28.36-.24.6-.14.24.08 1.56.74 1.82.87.28.14.46.2.52.32.06.12.06.68-.18 1.36"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4>Le site</h4>
+        <ul>
+          <li><a href="#prestations">Prestations</a></li>
+          <li><a href="#resultat">Avant / Après</a></li>
+          <li><a href="#tarifs">Tarifs</a></li>
+          <li><a href="#fidelite">Carte de fidélité</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+33768550965">07 68 55 09 65</a></li>
+          <li><a href="mailto:pauldecanta@gmail.com">pauldecanta@gmail.com</a></li>
+          <li><a href="https://www.google.com/maps/dir/?api=1&destination=462+rue+du+Sphinx+30900+N%C3%AEmes" target="_blank" rel="noopener">462 rue du Sphinx, Nîmes</a></li>
+          <li><a href="#rdv">Prendre rendez-vous</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="year"></span> Nîmes Auto Clean — Nettoyage intérieur &amp; extérieur</span>
+      <span>Nîmes et alentours</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ DOCK MOBILE ============ -->
+<div class="dock">
+  <a href="tel:+33768550965" class="btn btn-ligne">Appeler</a>
+  <a href="#rdv" class="btn btn-rouge">Réserver</a>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* année */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* nav au scroll */
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('solid', window.scrollY > 40); }
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* menu mobile */
+  var burger = document.getElementById('burger'), menu = document.getElementById('menu');
+  function closeMenu(){ menu.classList.remove('open'); burger.classList.remove('open'); burger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+
+  /* apparition au scroll */
+  var revs = document.querySelectorAll('.rev');
+  if(reduce || !('IntersectionObserver' in window)){
+    revs.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+    revs.forEach(function(el, i){ el.style.transitionDelay = (Math.min(i,3)*70)+'ms'; io.observe(el); });
+  }
+
+  /* avant / après */
+  var ba = document.getElementById('ba'), handle = document.getElementById('baHandle'), dragging = false;
+  function setX(clientX){
+    var r = ba.getBoundingClientRect();
+    var p = ((clientX - r.left) / r.width) * 100;
+    p = Math.max(2, Math.min(98, p));
+    ba.style.setProperty('--x', p + '%');
+  }
+  handle.addEventListener('pointerdown', function(e){
+    dragging = true; handle.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  handle.addEventListener('pointermove', function(e){ if(dragging) setX(e.clientX); });
+  handle.addEventListener('pointerup', function(){ dragging = false; });
+  handle.addEventListener('pointercancel', function(){ dragging = false; });
+  ba.addEventListener('click', function(e){ if(!dragging) setX(e.clientX); });
+
+  /* petite démo automatique la première fois */
+  if(!reduce && 'IntersectionObserver' in window){
+    var demo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        demo.unobserve(e.target);
+        var t0 = null;
+        function step(ts){
+          if(!t0) t0 = ts;
+          var k = Math.min((ts - t0) / 1600, 1);
+          var eased = k < .5 ? 2*k*k : 1 - Math.pow(-2*k+2,2)/2;
+          ba.style.setProperty('--x', (50 + Math.sin(eased * Math.PI) * 28) + '%');
+          if(k < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, {threshold:.4});
+    demo.observe(ba);
+  }
+
+  /* tampons fidélité */
+  var tampons = document.getElementById('tampons');
+  if('IntersectionObserver' in window){
+    var tio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        tio.unobserve(e.target);
+        tampons.querySelectorAll('.tampon').forEach(function(t, i){
+          if(i < 4) setTimeout(function(){ t.classList.add('on'); }, reduce ? 0 : 260 * i);
+        });
+      });
+    }, {threshold:.5});
+    tio.observe(tampons);
+  }
+
+  /* formulaire -> WhatsApp */
+  function v(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  document.getElementById('sendWa').addEventListener('click', function(){
+    var nom = v('f-nom'), tel = v('f-tel');
+    if(!nom || !tel){
+      alert('Merci d\'indiquer au moins votre nom et votre téléphone.');
+      (nom ? document.getElementById('f-tel') : document.getElementById('f-nom')).focus();
+      return;
+    }
+    var l = [];
+    l.push('Bonjour, je souhaite réserver un nettoyage.');
+    l.push('');
+    l.push('Nom : ' + nom);
+    l.push('Téléphone : ' + tel);
+    if(v('f-veh')) l.push('Véhicule : ' + v('f-veh'));
+    l.push('Prestation : ' + v('f-presta'));
+    l.push('Lieu : ' + v('f-lieu'));
+    if(v('f-date')) l.push('Date souhaitée : ' + v('f-date'));
+    if(v('f-adr')) l.push('Adresse : ' + v('f-adr'));
+    if(v('f-msg')) l.push('Message : ' + v('f-msg'));
+    window.open('https://wa.me/33768550965?text=' + encodeURIComponent(l.join('\n')), '_blank');
+  });
+})();
+</script>
+</body>
+</html>
